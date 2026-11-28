@@ -118,29 +118,6 @@ function StatusSelect({
     </select>
   );
 }
-function Photo({ f }: { f: Fields }) {
-  const Icon = f.type === 'land' ? LandPlot : Building2;
-  return (
-    <div className={`card-photo ${f.type}`}>
-      {f.photoUrl ? (
-        <div
-          className="photo-img"
-          style={{
-            backgroundImage: `url("${encodeURI(f.photoUrl).replaceAll('"', '%22')}")`,
-          }}
-          role="img"
-          aria-label={f.title}
-        />
-      ) : (
-        <Icon size={40} strokeWidth={1.2} aria-hidden="true" />
-      )}
-      <span className="type-chip">
-        <Icon size={12} />
-        {kindLabel(f.type)}
-      </span>
-    </div>
-  );
-}
 function Card({
   p,
   prices,
@@ -172,19 +149,30 @@ function Card({
           : undefined,
       }}
     >
-      <Photo f={f} />
-      {!disabled && (
-        <button
-          className="grip"
-          type="button"
-          ref={setActivatorNodeRef}
-          {...attributes}
-          {...listeners}
-          aria-label={`Mover ${f.title}`}
-        >
-          <GripVertical size={17} />
-        </button>
-      )}
+      <div className="card-meta">
+        <span className="type-chip">
+          {f.type === 'land' ? <LandPlot size={12} /> : <Building2 size={12} />}
+          {kindLabel(f.type)}
+        </span>
+        {f.score != null && (
+          <span className="score" title="Avaliação indicativa">
+            {f.score}
+            <span>/100</span>
+          </span>
+        )}
+        {!disabled && (
+          <button
+            className="grip"
+            type="button"
+            ref={setActivatorNodeRef}
+            {...attributes}
+            {...listeners}
+            aria-label={`Mover ${f.title}`}
+          >
+            <GripVertical size={17} />
+          </button>
+        )}
+      </div>
       <button className="card-main" onClick={onOpen}>
         <strong>{f.title}</strong>
         <span className="location">
@@ -211,12 +199,6 @@ function Card({
           <time dateTime={p.first_seen}>{date(p.first_seen)}</time>
         </span>
       </button>
-      {f.score != null && (
-        <span className="score" title="Avaliação indicativa">
-          {f.score}
-          <span>/100</span>
-        </span>
-      )}
     </article>
   );
 }

@@ -26,6 +26,9 @@ for (const width of [390, 768, 1440]) {
       await expect(
         board.getByRole('region', { name: 'Sem interesse' }),
       ).toHaveText(/Sem imóveis/);
+      await expect(board.locator('article [role="img"]')).toHaveCount(0);
+      // Force overflow so the sticky header is tested even with compact cards.
+      await board.evaluate((el) => { el.style.height = '140px'; });
       const first = board.getByRole('heading', { name: 'Novos' });
       const before = (await first.boundingBox())!.y;
       expect(
@@ -36,6 +39,7 @@ for (const width of [390, 768, 1440]) {
       ).toBeGreaterThan(0);
       expect(Math.abs((await first.boundingBox())!.y - before)).toBeLessThan(3);
       await board.evaluate((el) => {
+        el.style.removeProperty('height');
         el.scrollLeft = el.scrollWidth;
       });
       const last = await board

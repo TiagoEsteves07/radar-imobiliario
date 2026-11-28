@@ -530,46 +530,29 @@ form label > select {
   z-index: 3;
   opacity: 0.82;
 }
-.card-photo {
-  height: 104px;
-  display: grid;
-  place-items: center;
-  position: relative;
-  overflow: hidden;
-  color: #45695b;
-  background: #dce9df;
-}
-.card-photo.apartment {
-  color: #4d6272;
-  background: #e2e8ed;
-}
-.photo-img,
 .detail-photo {
   background-size: cover;
   background-position: center;
 }
-.photo-img {
-  position: absolute;
-  inset: 0;
-}
-.type-chip {
-  position: absolute;
-  bottom: 7px;
-  left: 7px;
+.card-meta {
   display: flex;
   align-items: center;
+  gap: 6px;
+  padding: 7px 9px 0;
+}
+.type-chip {
+  display: flex;
+  margin-right: auto;
+  align-items: center;
   gap: 4px;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--soft);
+  color: var(--muted);
   font-size: 10px;
   font-weight: 700;
   padding: 3px 6px;
   border-radius: 6px;
 }
 .grip {
-  position: absolute;
-  top: 6px;
-  right: 6px;
   background: var(--surface);
   border-radius: 6px;
   padding: 4px 2px;
@@ -580,7 +563,7 @@ form label > select {
   gap: 5px;
   text-align: left;
   width: 100%;
-  padding: 9px 9px 7px;
+  padding: 6px 9px 7px;
 }
 .card-main strong {
   font-size: 13px;
@@ -634,9 +617,6 @@ form label > select {
   text-overflow: ellipsis;
 }
 .score {
-  position: absolute;
-  right: 7px;
-  top: 76px;
   background: var(--accent-pale);
   color: var(--accent-text);
   border-radius: 6px;
