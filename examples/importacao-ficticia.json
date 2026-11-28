@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "runId": "exemplo-ficticio-001",
+  "observedAt": "2026-11-29T09:30:00Z",
+  "items": [
+    {
+      "source": "example",
+      "externalId": "example-123",
+      "url": "https://example.com/imovel/123",
+      "type": "land",
+      "title": "Terreno fictício para teste",
+      "location": "Retaxo",
+      "priceCents": 2800000,
+      "totalAreaM2": 1850,
+      "footprintM2": null,
+      "buildAreaM2": null,
+      "score": null,
+      "evidence": [],
+      "pros": [],
+      "cons": [],
+      "availability": "unknown"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+import {
+  initialCriteria,
+  type Dataset,
+  type Fields,
+  type Status,
+} from './model';
+const samples: [Status, Fields][] = [
+  [
+    'new',
+    {
+      type: 'land',
+      title: 'Terreno com vista aberta',
+      location: 'Retaxo',
+      priceCents: 2800000,
+      totalAreaM2: 1850,
+      score: 84,
+      source: 'Portal de exemplo',
+      lat: 39.765,
+      lng: -7.558,
+      approximate: true,
+    },
+  ],
+  [
+    'new',
+    {
+      type: 'land',
+      title: 'Lote junto à aldeia',
+      location: 'Cebolais de Cima',
+      priceCents: 3350000,
+      totalAreaM2: 1120,
+      source: 'Imobiliária de exemplo',
+    },
+  ],
+  [
+    'interested',
+    {
+      type: 'apartment',
+      title: 'T3 com varanda e garagem',
+      location: 'Castelo Branco',
+      priceCents: 23900000,
+      usefulAreaM2: 126,
+      typology: 'T3',
+      garage: true,
+      balcony: true,
+      score: 89,
+      source: 'Portal de exemplo',
+      lat: 39.822,
+      lng: -7.493,
+      approximate: true,
+    },
+  ],
+  [
+    'contacted',
+    {
+      type: 'land',
+      title: 'Terreno à entrada da vila',
+      location: 'Vila Velha de Ródão',
+      priceCents: 3650000,
+      totalAreaM2: 2040,
+      source: 'Imobiliária de exemplo',
+    },
+  ],
+  [
+    'visit',
+    {
+      type: 'apartment',
+      title: 'T3 em construção',
+      location: 'Castelo Branco',
+      priceCents: 26500000,
+      usefulAreaM2: 138,
+      typology: 'T3',
+      condition: 'construction',
+      score: 81,
+      source: 'Portal de exemplo',
+    },
+  ],
+];
+const properties = samples.map(([status, observed], i) => ({
+  id: '50000000-0000-4000-8000-' + String(i + 1).padStart(12, '0'),
+  status,
+  position: i,
+  observed: { ...observed, photoUrl: `/demo-${i === 4 ? 2 : i}.webp` },
+  manual: {},
+  first_seen: '2026-11-26T09:30:00Z',
+  last_seen: '2026-11-28T09:30:00Z',
+}));
+export const fixtures: Dataset = {
+  properties,
+  criteria: initialCriteria,
+  prices: [
+    {
+      id: 'demo-price-1',
+      property_id: properties[2].id,
+      observed_at: '2026-11-26T09:30:00Z',
+      price_cents: 24900000,
+      source: 'Portal de exemplo',
+    },
+    {
+      id: 'demo-price-2',
+      property_id: properties[2].id,
+      observed_at: '2026-11-28T09:30:00Z',
+      price_cents: 23900000,
+      source: 'Portal de exemplo',
+    },
+  ],
+  members: [],
+  listings: [],
+  entries: [],
+  activity: [],
+  latest: null,
+};
