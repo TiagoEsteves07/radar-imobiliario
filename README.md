@@ -14,26 +14,13 @@ RADAR_DEMO=1 npm run dev
 
 Abra http://localhost:3000/demo. O modo de demonstração é só de leitura e exige a variável explícita RADAR_DEMO=1. A raiz abre o espaço real após configurar o Supabase. Os registos fictícios ficam disponíveis no código e no ficheiro de importação de exemplo.
 
-## Configurar Supabase e convidar os dois membros
+## Configurar Supabase e criar as duas contas
 
 1. Crie um projeto dedicado ao Radar numa organização e região à sua escolha. Ative a Data API para o esquema public. Na consola SQL, execute [a migração](supabase/migrations/20261128115649_radar.sql) uma vez. Em alternativa, faça a ligação ao projeto com a CLI e envie a migração com o comando de push da versão em uso. Em Docker local, use npm exec --package=supabase@2.99.0 -- supabase start e obtenha a URL e a chave pública em supabase status.
 2. Configure NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY em .env.local ou no ambiente Vercel. A chave anon também funciona no ambiente local. Para o fluxo manual bastam estas duas variáveis.
 3. Em Auth, ative o fornecedor de e-mail e desative novos registos e sessões anónimas. Defina Site URL como a origem exata da aplicação. Para testes de e-mail locais use http://127.0.0.1:3000 e abra a aplicação nessa mesma origem.
-4. Em Authentication → Email Templates, coloque a ligação abaixo no corpo de cada modelo. O Supabase gera um token com expiração e verifica-o no servidor. Configure o SMTP de acordo com os seus limites e destinatários. A entrega aos dois endereços precisa de ser verificada. O SMTP padrão do Supabase pode limitar destinatários a membros da organização. Um SMTP próprio só deve ser ligado quando autorizado.
-
-**Invite user**
-
-~~~html
-<a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=invite">Aceitar convite do Radar Imobiliário</a>
-~~~
-
-**Magic Link**
-
-~~~html
-<a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email">Entrar no Radar Imobiliário</a>
-~~~
-
-5. Use Authentication → Users → Invite user para cada um dos dois e-mails. Os convites de administração criam contas individuais. Copie os UUID dos utilizadores e associe-os em SQL num projeto dedicado. Após aceitar o convite, cada pessoa usa a ligação de acesso enviada ao seu próprio endereço. Os clientes não têm permissão para atribuir membros ou papéis.
+4. Em Authentication → Users, crie as duas contas por administração com e-mail e palavra-passe. Pode também usar a API administrativa de Supabase Auth para as criar. Se as contas tiverem sido registadas com confirmação de e-mail, cada pessoa deve confirmar o endereço antes de entrar.
+5. Copie os UUID das duas contas e associe-os no SQL abaixo. Depois de ativadas, as contas entram no Radar com e-mail e palavra-passe. Os clientes não têm permissão para atribuir membros ou papéis.
 
 ~~~sql
 begin;

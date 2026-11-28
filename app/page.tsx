@@ -50,12 +50,22 @@ export default async function Home({
               E-mail
               <input name="email" type="email" autoComplete="email" required />
             </label>
-            <button className="button primary">Enviar ligação de acesso</button>
+            <label>
+              Palavra-passe
+              <input
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                maxLength={256}
+                required
+              />
+            </label>
+            <button className="button primary">Entrar</button>
           </form>
         )}
-        {auth === 'sent' && (
-          <p role="status">
-            Se o endereço estiver autorizado, receberá uma ligação por e-mail.
+        {auth === 'invalid' && (
+          <p role="alert">
+            Não foi possível entrar. Verifica o e-mail, a palavra-passe e a confirmação da conta.
           </p>
         )}
         {auth === 'expired' && (
