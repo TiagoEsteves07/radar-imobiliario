@@ -1,0 +1,50 @@
+name: Importação diária do Radar
+on:
+  schedule:
+    - cron: '30 8 * * *'
+    - cron: '30 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: radar-automatic-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: vars.RADAR_AUTO_IMPORT_ENABLED == 'true' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Verificar horário de Lisboa
+        id: hour
+        env:
+          RADAR_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [[ -z "$RADAR_SCHEDULE" ]]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            radar_today=$(TZ=Europe/Lisbon date +%F)
+            radar_epoch=$(TZ=Europe/Lisbon date -d "$radar_today 09:30" +%s)
+            radar_hour=$(date -u -d "@$radar_epoch" +%H)
+            if [[ "$RADAR_SCHEDULE" == "30 $((10#$radar_hour)) * * *" ]]; then
+              echo "due=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - uses: actions/checkout@v4
+        if: steps.hour.outputs.due == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.hour.outputs.due == 'true'
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+        if: steps.hour.outputs.due == 'true'
+      - run: node --import tsx scripts/import-feed.ts
+        if: steps.hour.outputs.due == 'true'
+        env:
+          RADAR_ORIGIN: ${{ vars.RADAR_ORIGIN }}
+          RADAR_FEED_URL: ${{ secrets.RADAR_FEED_URL }}
+          RADAR_FEED_TOKEN: ${{ secrets.RADAR_FEED_TOKEN }}
+          RADAR_INGEST_TOKEN: ${{ secrets.RADAR_INGEST_TOKEN }}

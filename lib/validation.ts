@@ -161,7 +161,7 @@ export const mutation = z.discriminatedUnion('action', [
   z.object({ action: z.literal('import'), batch }),
 ]);
 export async function readJson(
-  request: Request,
+  request: Pick<Request, 'body'>,
   limit = 524288,
 ): Promise<unknown> {
   const reader = request.body?.getReader();

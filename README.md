@@ -72,7 +72,19 @@ curl --fail-with-body -X POST "$RADAR_ORIGIN/api/ingest" \
 
 Execute esse teste num projeto de ensaio e repita o mesmo pedido para verificar replay. A credencial fica vinculada à ingestão de um espaço configurado no servidor e permite até dez pedidos válidos por minuto. Para revogar, remova a impressão digital e faça novo deploy. Para rodar, substitua a impressão digital no servidor e o token no emissor. Nunca entregue a chave Supabase ao emissor.
 
-Adapte a automação das 09:30 Europe/Lisbon para **produzir** o JSON v1 com fontes autorizadas, identificadores, evidência e erros. As fontes desejadas são Idealista, Imovirtual, OLX, Casa Sapo, SuperCasa, imobiliárias locais e particulares, condicionadas a acesso permitido. Entregue o JSON para importação manual até uma ação HTTPS aprovada demonstrar que consegue usar um segredo guardado fora do prompt. Nesse caso envie só para o endpoint configurado, repita o runId em falhas transitórias e verifique o resultado na aplicação. Para avisos ao casal, limite os relatórios da automação a novidades relevantes e descidas verificadas. A aplicação mostra esses eventos no Dashboard e no quadro. Um serviço independente ou uma notificação externa requer configuração própria. A automação e a publicação não foram ativadas nesta entrega.
+### Importação automática
+
+Há dois modos de enviar o contrato JSON v1. Em ambos, mantenha o mesmo runId e o mesmo conteúdo se repetir uma execução. Os dados só são enviados após passarem a validação local e o processo confirma o resultado devolvido pelo Radar.
+
+- **Tarefa das 09:30 com ambiente de execução.** Quando a pesquisa terminar, grave o resultado v1 num ficheiro local e execute o comando abaixo num ambiente com acesso ao código e ao token RADAR_INGEST_TOKEN através de um gestor de segredos. Defina RADAR_ORIGIN como a origem HTTPS do Radar. A tarefa mantém a pesquisa e o relatório atuais. O token deve ficar fora das instruções da tarefa.
+- **GitHub Actions com fonte HTTPS.** Quando um fornecedor autorizado já publicar um JSON v1, configure RADAR_FEED_URL e RADAR_INGEST_TOKEN como segredos do GitHub Actions. Adicione RADAR_FEED_TOKEN se a leitura da fonte exigir um token Bearer. Defina RADAR_ORIGIN como variável do repositório. Só depois configure RADAR_AUTO_IMPORT_ENABLED=true e faça um ensaio por Run workflow. O workflow escolhe o horário das 09:30 de Lisboa ao longo do ano. A execução pode atrasar-se conforme a disponibilidade dos runners do GitHub.
+
+~~~sh
+npm ci
+node --import tsx scripts/import-feed.ts /caminho/resultado.json
+~~~
+
+O GitHub Actions consome um resultado já produzido. Para a tarefa do ChatGPT entregar diretamente, é necessário um ambiente que lhe disponibilize o comando, acesso HTTPS e o segredo. Para o workflow GitHub, é necessário um URL HTTPS de uma fonte que produza o JSON v1. As fontes devem permitir o acesso automatizado. Verifique o primeiro envio em Configurações → Integração Radar antes de considerar a ligação ativa.
 
 ## Backup e recuperação
 
