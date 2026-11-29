@@ -616,17 +616,33 @@ form label > select {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.score {
-  background: var(--accent-pale);
-  color: var(--accent-text);
-  border-radius: 6px;
-  padding: 2px 5px;
-  font-size: 11px;
-  font-weight: 800;
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
 }
-.score span {
-  font-size: 9px;
-  font-weight: 600;
+.star-rating svg {
+  width: 12px;
+  height: 12px;
+  color: var(--muted);
+}
+.star-rating .filled {
+  color: #986408;
+  fill: #db9b26;
+}
+[data-theme="dark"] .star-rating .filled {
+  color: #ffcf70;
+  fill: #ffcf70;
+}
+.detail-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.detail-rating .star-rating svg {
+  width: 16px;
+  height: 16px;
 }
 .empty-lane {
   min-height: 85px;

@@ -16,6 +16,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { StarRating } from '@/components/ui/star-rating';
 import {
   date,
   dateTime,
@@ -379,11 +380,17 @@ export function PropertyDialog({
             </section>
             <section className="detail-section">
               <h3>Avaliação e evidência</h3>
-              <p>
-                {f.score == null
-                  ? 'Avaliação indisponível.'
-                  : `${f.score}/100 · avaliação indicativa${!f.evidence?.length ? ' provisória' : ''}`}
-              </p>
+              {f.score == null ? (
+                <p className="muted">Avaliação indisponível.</p>
+              ) : (
+                <p className="detail-rating">
+                  <StarRating score={f.score} />
+                  <span className="muted">
+                    {f.score}/100 · prioridade indicativa
+                    {!f.evidence?.length && ' provisória'}
+                  </span>
+                </p>
+              )}
               {f.scoreBreakdown && (
                 <dl className="attributes">
                   {(

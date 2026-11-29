@@ -125,6 +125,14 @@ export const initialCriteria =
   'Terrenos: ideal abaixo de 30.000 €, máximo 45.000 €. Implantação aproximada de 160 m² para moradia térrea. Prioridade a Retaxo, Cebolais de Cima, Benquerenças e arredores. Secundariamente, sul do distrito de Castelo Branco com bons acessos à A23 e Proença-a-Nova (Fratel, Vila Velha de Ródão e Sarzedas). Coimbra apenas em oportunidades excecionais. Confirmar implantação e viabilidade no PDM/Câmara.\n\nApartamentos: T3 ou superior, até 300.000 €, apenas na cidade de Castelo Branco. Preferência por novos/em construção. Usados com preço atrativo sustentado por comparáveis. Garagem, elevador, varanda e eficiência energética são vantagens.\n\nAvaliação indicativa: localização/acessos 30, preço/valor 30, adequação 25, qualidade e infraestrutura 15. Explicitar evidência e cobertura.';
 export const fields = (p: Property) =>
   ({ ...p.observed, ...p.manual }) as Fields;
+export function ratingStars(score?: number | null) {
+  if (score == null || !Number.isFinite(score)) return 0;
+  if (score >= 85) return 5;
+  if (score >= 70) return 4;
+  if (score >= 55) return 3;
+  if (score >= 40) return 2;
+  return 1;
+}
 export const kindLabel = (k: Kind) =>
   k === 'land' ? 'Terreno' : 'Apartamento';
 export const euro = (n?: number | null) =>

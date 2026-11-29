@@ -131,3 +131,18 @@ test('mostra os marcadores conhecidos, a atribuição e a ficha do mapa', async 
       .getByText('Coordenadas aproximadas', { exact: true }),
   ).toBeVisible();
 });
+
+test('mostra estrelas e filtra a avaliação mínima no quadro', async ({ page }) => {
+  await page.goto('/demo');
+  const board = page.getByLabel('Quadro de imóveis');
+  await expect(board.getByRole('meter')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Filtros' }).click();
+  await page.getByRole('combobox', { name: 'Avaliação mínima' }).selectOption('5');
+  await expect(board.locator('article')).toHaveCount(1);
+  await expect(board.getByRole('meter')).toHaveAttribute('aria-valuenow', '5');
+  await board.getByRole('button', { name: /T3 com varanda/ }).click();
+  await expect(page.getByRole('dialog').getByRole('meter')).toHaveAttribute(
+    'aria-valuenow',
+    '5',
+  );
+});

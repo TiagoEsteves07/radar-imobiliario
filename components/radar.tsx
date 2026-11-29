@@ -55,6 +55,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { Button } from '@/components/ui/button';
+import { StarRating } from '@/components/ui/star-rating';
 import { signOut } from '@/app/actions';
 import {
   date,
@@ -63,6 +64,7 @@ import {
   fields,
   kindLabel,
   rate,
+  ratingStars,
   relevantArea,
   statuses,
   type Dataset,
@@ -154,12 +156,6 @@ function Card({
           {f.type === 'land' ? <LandPlot size={12} /> : <Building2 size={12} />}
           {kindLabel(f.type)}
         </span>
-        {f.score != null && (
-          <span className="score" title="Avaliação indicativa">
-            {f.score}
-            <span>/100</span>
-          </span>
-        )}
         {!disabled && (
           <button
             className="grip"
@@ -187,6 +183,7 @@ function Card({
               {euro(delta)}
             </small>
           )}
+          <StarRating score={f.score} />
         </span>
         <span className="card-area">
           {relevantArea(f)
@@ -317,7 +314,7 @@ export function Radar({
             (!maximum ||
               (f.priceCents != null &&
                 f.priceCents <= Number(maximum) * 100)) &&
-            (!score || (f.score != null && f.score >= Number(score))) &&
+            (!score || ratingStars(f.score) >= Number(score)) &&
             (!onlyNew ||
               (p.status !== 'archived' && Date.parse(p.first_seen) > last))
           );
@@ -664,13 +661,17 @@ export function Radar({
                   </label>
                   <label>
                     Avaliação mínima
-                    <input
-                      type="number"
-                      min="0"
-                      max="100"
+                    <select
                       value={score}
                       onChange={(e) => setScore(e.target.value)}
-                    />
+                    >
+                      <option value="">Qualquer avaliação</option>
+                      {[5, 4, 3, 2, 1].map((stars) => (
+                        <option key={stars} value={stars}>
+                          {stars} {stars === 1 ? 'estrela' : 'estrelas'}
+                        </option>
+                      ))}
+                    </select>
                   </label>
                   <label>
                     Estado
@@ -1019,7 +1020,10 @@ function Compare({
       (f) => (f.grossAreaM2 ? `${f.grossAreaM2} m²` : '—'),
     ],
     ['Tipologia', (f) => f.typology ?? '—'],
-    ['Avaliação indicativa', (f) => (f.score == null ? '—' : `${f.score}/100`)],
+    [
+      'Avaliação indicativa',
+      (f) => (f.score == null ? '—' : `${ratingStars(f.score)}/5 ★`),
+    ],
   ];
   if (same)
     labels.splice(3, 0, [
